@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+
+
+.card:hover{
+  transform: scale(1.02);
+  transition: all 2.6 ease-in-out;
+}
+
+.card:hover button{ 
+border: 1px solid #f5f5f5;
+}
+

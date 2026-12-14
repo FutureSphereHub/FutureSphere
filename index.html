@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" /> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" href="/src/assets/future-sphere-logo.png" type="image/x-icon">
+    <title>Future Sphere Hub</title>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+    
+
+h1, h2, h3, h5, button {
+  font-family: "Poppins", sans-serif !important;
+} 
+
+h1 { font-weight: 900; }
+h2 { font-weight: 700; }
+h3 {
+  font-size: 24px;
+  font-weight: 600;
+}
+.hero-text h1 span{
+ font-weight: 900!important;  
+}
+button{
+  font-weight: 500!important;
+  border-radius: 10px;
+  cursor: pointer;
+}
+button:hover {
+  transform: scale(1.13);
+}
+p, a, h4, li {
+  font-family: "Inter", sans-serif !important; 
+  font-weight: 400!important;
+}
+
+header ul li {
+  font-size: 1!important;
+}
+
+
+@media (min-width: 992px) {
+  nav button {
+    font-size: 1.1rem;
+  }
+  h3 {
+  font-size: 40px;
+  font-weight: 700;
+}
+}
+
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script type="text/javascript">
+  (function (l) {
+    if (l.search[1] === "/") {
+      var decoded = l.search
+        .slice(1)
+        .split("&")
+        .map(function (s) {
+          return s.replace(/~and~/g, "&");
+        })
+        .join("?");
+
+      window.history.replaceState(
+        null,
+        null,
+        l.pathname.slice(0, -1) + decoded + l.hash
+      );
+    }
+  })(window.location);
+</script>
+
+  </body>
+</html>
