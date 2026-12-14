@@ -1,61 +1,79 @@
+"use client";
+
 import React, { useState } from "react";
-import { FaArrowDown, FaArrowUp } from "react-icons/fa";
+import { motion, AnimatePresence } from "framer-motion";
+import { FaPlus } from "react-icons/fa";
+import clsx from "clsx";
 
 interface FaqCardProps {
   faq_headText: string;
   faq_content_text: string;
-  // open_icon_faq: string;
-  // close_icon_faq: string;
 }
 
 export const Faq_card: React.FC<FaqCardProps> = ({
   faq_headText,
   faq_content_text,
-  // open_icon_faq,
-  // close_icon_faq
 }) => {
-  const [open_faq, setOpenFaq] = useState(false);
-
-  const toggleFaq = () => setOpenFaq(!open_faq);
+  const [open, setOpen] = useState(false);
 
   return (
-    <div
-      className={`faq_section_card rounded-[15px] py-3 px-2 transition-all duration-300 overflow-hidden 
-      ${open_faq ? "bg-[#88CA4E] text-[#294d58]" : "bg-[#88CA4ECC] text-[#294D58]"}
-      `}
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.5 }}
+      transition={{ duration: 0.5, ease: [0.32, 0.72, 0, 1] }}
+      className={clsx(
+        "rounded-[20px] border transition-all duration-300 overflow-hidden",
+        open
+          ? "bg-[var(--color-lime-100)] border-[var(--color-lime-300)] shadow-[var(--shadow-soft)]"
+          : "bg-white border-[var(--color-ink-100)] hover:border-[var(--color-lime-300)]"
+      )}
     >
-      {/* Header */}
-      <div
-        className="flex justify-between items-start lg:px-6 px-2 lg:py-2 py-1 cursor-pointer select-none"
-        onClick={toggleFaq}
-        role="button"
-        aria-expanded={open_faq}
+      <button
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        className="w-full flex items-center justify-between gap-4 text-left px-5 sm:px-6 py-5 cursor-pointer"
       >
         <h4
-          className={`lg:text-[18px] text-[14px] transition-colors duration-300 
-          ${open_faq ? "text-[#294D58] font-semibold" : "text-[#294D58] font-medium"}`}
+          className={clsx(
+            "text-[15px] sm:text-base font-semibold transition-colors",
+            open
+              ? "text-[var(--color-brand-700)]"
+              : "text-[var(--color-ink-700)]"
+          )}
         >
           {faq_headText}
         </h4>
+        <motion.span
+          animate={{ rotate: open ? 45 : 0 }}
+          transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }}
+          className={clsx(
+            "shrink-0 w-8 h-8 grid place-items-center rounded-full transition-colors",
+            open
+              ? "bg-[var(--color-brand-600)] text-white"
+              : "bg-[var(--color-surface)] text-[var(--color-ink-500)]"
+          )}
+        >
+          <FaPlus size={12} />
+        </motion.span>
+      </button>
 
-        {/* <img
-          src={open_faq ? open_icon_faq : close_icon_faq}
-          alt="toggle"
-          className={`transition-transform duration-300 w-6 h-6 ${
-            open_faq ? "rotate-180" : ""
-          }`}
-        /> */}
-        <button className="cursor-pointer">{open_faq ? <FaArrowUp /> :  <FaArrowDown />}</button>
-      </div>
-
-      {/* Content */}
-      <div
-        className={`faq_content px-6 transition-all duration-500 ease-in-out 
-        ${open_faq ? "max-h-[500px] py-4 opacity-100" : "max-h-0 opacity-0"} 
-        overflow-hidden`}
-      >
-        <p className="text-[16px] leading-relaxed">{faq_content_text}</p>
-      </div>
-    </div>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            key="content"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.4, ease: [0.32, 0.72, 0, 1] }}
+            className="overflow-hidden"
+          >
+            <p className="px-5 sm:px-6 pb-5 text-[14px] leading-relaxed text-[var(--color-ink-500)]">
+              {faq_content_text}
+            </p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.div>
   );
 };
