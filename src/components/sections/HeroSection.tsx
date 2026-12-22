@@ -52,6 +52,7 @@ const HeroSlide: React.FC<{ slide: (typeof SLIDES)[number] }> = ({ slide }) => {
       {/* Content container: Added pt-32 to clear the navbar on mobile, flex-end on larger screens */}
       <div className="relative z-10 h-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 flex flex-col justify-center lg:justify-end pt-32 pb-24 lg:pb-32">
         <div className="max-w-3xl">
+          /*{" "}
           <motion.div
             variants={fadeUp}
             initial="hidden"
@@ -59,10 +60,9 @@ const HeroSlide: React.FC<{ slide: (typeof SLIDES)[number] }> = ({ slide }) => {
             custom={0}
             className="inline-flex items-center gap-2 px-3.5 py-1.5 mb-6 rounded-full glass-dark text-white/90 text-xs font-medium tracking-wide uppercase"
           >
-            {/* <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-lime-500)] animate-pulse" /> */}
             FutureSphere · Business &amp; Innovation Hub
-          </motion.div>
-
+          </motion.div>{" "}
+          */
           <motion.h1
             variants={fadeUp}
             initial="hidden"
@@ -73,7 +73,6 @@ const HeroSlide: React.FC<{ slide: (typeof SLIDES)[number] }> = ({ slide }) => {
             <span className="text-gradient-lime">{slide.span}</span>{" "}
             {slide.title}
           </motion.h1>
-
           <motion.p
             variants={fadeUp}
             initial="hidden"
@@ -83,7 +82,6 @@ const HeroSlide: React.FC<{ slide: (typeof SLIDES)[number] }> = ({ slide }) => {
           >
             {slide.description}
           </motion.p>
-
           <motion.div
             variants={fadeUp}
             initial="hidden"

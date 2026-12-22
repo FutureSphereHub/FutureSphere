@@ -8,6 +8,7 @@ const LOGOS = [
   "/images/giz-logo.webp",
   "/images/dtc-logo.webp",
   "/images/ssean-logo.webp",
+  "/images/nitda.svg",
 ];
 
 export default function Partners() {
