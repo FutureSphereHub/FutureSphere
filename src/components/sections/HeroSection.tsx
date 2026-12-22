@@ -52,7 +52,7 @@ const HeroSlide: React.FC<{ slide: (typeof SLIDES)[number] }> = ({ slide }) => {
       {/* Content container: Added pt-32 to clear the navbar on mobile, flex-end on larger screens */}
       <div className="relative z-10 h-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 flex flex-col justify-center lg:justify-end pt-32 pb-24 lg:pb-32">
         <div className="max-w-3xl">
-          /*{" "}
+          {/*{" "}
           <motion.div
             variants={fadeUp}
             initial="hidden"
@@ -62,7 +62,7 @@ const HeroSlide: React.FC<{ slide: (typeof SLIDES)[number] }> = ({ slide }) => {
           >
             FutureSphere · Business &amp; Innovation Hub
           </motion.div>{" "}
-          */
+          */}
           <motion.h1
             variants={fadeUp}
             initial="hidden"
